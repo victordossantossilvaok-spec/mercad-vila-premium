@@ -95,7 +95,7 @@ ul {
 }
 
 /* ==========================================================================
-   HEADER / NAVEGAÇÃO (Topo com mais espaço, limpo e elegante - sem top-bar)
+   HEADER / NAVEGAÇÃO
    ========================================================================== */
 .header {
     position: fixed;
@@ -113,7 +113,7 @@ ul {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 105px; /* Altura ampla para dar bastante respiro no topo */
+    height: 105px;
 }
 
 .logo {
@@ -148,7 +148,7 @@ ul {
 .nav-list {
     display: flex;
     align-items: center;
-    gap: 40px; /* Excelente espaçamento entre os links */
+    gap: 40px;
 }
 
 .nav-link {
@@ -223,18 +223,23 @@ ul {
     box-shadow: 0 2px 6px rgba(220, 38, 38, 0.4);
 }
 
+/* Ícone do WhatsApp deslocado bem mais para a esquerda com padding-left e gap generosos */
 .btn-whatsapp-header {
     background-color: #25d366;
     color: white;
-    padding: 12px 22px;
+    padding: 12px 24px 12px 18px;
     border-radius: 14px;
     font-weight: 600;
     font-size: 0.95rem;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px; /* Mais distância entre o ícone e o texto */
     transition: var(--transition);
     box-shadow: 0 4px 14px rgba(37, 211, 102, 0.25);
+}
+
+.btn-whatsapp-header i {
+    margin-left: 2px; /* Força o ícone um pouco mais para a esquerda */
 }
 
 .btn-whatsapp-header:hover {
@@ -264,10 +269,10 @@ ul {
 }
 
 /* ==========================================================================
-   HERO SECTION (Padding superior adaptado para o novo header espaçoso de 105px)
+   HERO SECTION
    ========================================================================== */
 .hero {
-    padding-top: 165px; /* 105px do header + 60px de respiro confortável */
+    padding-top: 165px;
     padding-bottom: 100px;
     background: linear-gradient(135deg, var(--bg-cream) 0%, #ffffff 100%);
     position: relative;
@@ -1492,7 +1497,7 @@ section {
 
     .nav-menu {
         position: fixed;
-        top: 105px; /* Altura do header espaçoso */
+        top: 105px;
         left: -100%;
         width: 100%;
         height: calc(100dvh - 105px);
