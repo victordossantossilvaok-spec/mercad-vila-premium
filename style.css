@@ -223,23 +223,25 @@ ul {
     box-shadow: 0 2px 6px rgba(220, 38, 38, 0.4);
 }
 
-/* Ícone do WhatsApp deslocado bem mais para a esquerda com padding-left e gap generosos */
+/* Ícone do WhatsApp deslocado bem mais para a esquerda e dimensionado para celular sem cortar */
 .btn-whatsapp-header {
     background-color: #25d366;
     color: white;
-    padding: 12px 24px 12px 18px;
+    padding: 12px 20px 12px 14px;
     border-radius: 14px;
     font-weight: 600;
     font-size: 0.95rem;
     display: flex;
     align-items: center;
-    gap: 12px; /* Mais distância entre o ícone e o texto */
+    gap: 16px; /* Maior separação para o ícone não colar no texto */
     transition: var(--transition);
     box-shadow: 0 4px 14px rgba(37, 211, 102, 0.25);
+    white-space: nowrap;
 }
 
 .btn-whatsapp-header i {
-    margin-left: 2px; /* Força o ícone um pouco mais para a esquerda */
+    margin-left: -2px;
+    font-size: 1.1rem;
 }
 
 .btn-whatsapp-header:hover {
@@ -1559,5 +1561,27 @@ section {
 
     .filter-btn {
         white-space: nowrap;
+    }
+
+    /* Ajuste específico para celular: garante que o botão do WhatsApp não corte nas bordas */
+    .header-actions {
+        gap: 10px;
+    }
+
+    .btn-whatsapp-header {
+        padding: 10px 14px 10px 10px;
+        font-size: 0.85rem;
+        gap: 8px;
+    }
+
+    .cart-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .menu-toggle {
+        width: 44px;
+        height: 44px;
+        font-size: 1.2rem;
     }
 }
