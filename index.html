@@ -1,177 +1,896 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Mercado Vila Premium: qualidade, economia e praticidade pertinho de você. Confira produtos e ofertas especiais.">
-  <meta name="theme-color" content="#173f32">
-  <title>Mercado Vila Premium | Qualidade pertinho de você</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercado Vila Premium | Qualidade, Frescor e Economia Todo Dia</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6.4.0 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Estrelas CSS Externo -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="announcement"><span>✦</span> Economia e qualidade pertinho de você <span>✦</span></div>
-  <header class="header" id="top">
-    <div class="container nav-wrap">
-      <a class="brand" href="#inicio" aria-label="Mercado Vila Premium - início">
-        <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 17h32l-3 24H11L8 17Z"/><path d="M17 18c0-7 3-11 7-11s7 4 7 11"/><path d="m17 29 5 5 10-11"/></svg></span>
-        <span class="brand-name">VILA <b>PREMIUM</b><small>MERCADO & CONVENIÊNCIA</small></span>
-      </a>
-      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
-      <nav class="nav" id="main-nav" aria-label="Navegação principal">
-        <a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#produtos">Produtos</a><a href="#ofertas">Ofertas</a><a href="#contato">Contato</a>
-        <a class="nav-cta" href="https://wa.me/5511987654321?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20Mercado%20Vila%20Premium." target="_blank" rel="noopener">Fale conosco <span>↗</span></a>
-      </nav>
+
+    <!-- Top Bar de Avisos -->
+    <div class="top-bar">
+        <div class="container">
+            🚚 Frete Grátis para compras acima de <span>R$ 100,00</span> na vizinhança | Peça também pelo WhatsApp!
+        </div>
     </div>
-  </header>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="hero-image" role="img" aria-label="Banca de hortifruti com frutas e verduras frescas"></div>
-      <div class="hero-shade"></div>
-      <div class="container hero-content">
-        <div class="hero-copy">
-          <span class="eyebrow light"><i></i> SEU MERCADO DE TODO DIA</span>
-          <h1>Mais sabor.<br><em>Mais economia.</em><br>Mais perto de você.</h1>
-          <p>Encontre tudo o que sua casa precisa, com qualidade, carinho e ofertas que fazem a diferença no seu dia.</p>
-          <div class="hero-actions"><a class="btn btn-yellow" href="#ofertas">Confira nossas ofertas <span>↗</span></a><a class="text-link light-link" href="#produtos">Conheça os produtos <span>↓</span></a></div>
-          <div class="hero-note"><span class="note-icon">✳</span><span><b>Fresquinho todo dia</b><small>Seleção especial para sua família</small></span></div>
+    <!-- Modal Customizado -->
+    <div id="customModal" class="custom-modal" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="modal-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h4 id="modalTitle">Sucesso!</h4>
+            <p id="modalMessage">Operação realizada com sucesso.</p>
+            <button type="button" class="btn btn-primary btn-block" onclick="closeModal()">Continuar</button>
         </div>
-        <div class="hero-stamp"><strong>VILA</strong><span>é estar<br>em casa.</span><i>✳</i></div>
-      </div>
-      <div class="hero-bottom"><div class="container hero-bottom-inner"><span>QUALIDADE QUE VOCÊ SENTE</span><span>ECONOMIA QUE VOCÊ VÊ</span><span>ATENDIMENTO DE VERDADE</span></div></div>
-    </section>
-
-    <section class="trust-strip">
-      <div class="container trust-grid">
-        <div><span class="trust-icon">✳</span><span><b>Seleção de qualidade</b><small>Produtos escolhidos com cuidado</small></span></div>
-        <div><span class="trust-icon">♡</span><span><b>Preço justo</b><small>Economia para sua rotina</small></span></div>
-        <div><span class="trust-icon">⌂</span><span><b>Perto de você</b><small>Praticidade no seu bairro</small></span></div>
-      </div>
-    </section>
-
-    <section class="section about-section" id="sobre">
-      <div class="container about-grid">
-        <div class="about-visual">
-          <img class="about-main" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85" alt="Frutas e verduras frescas organizadas no mercado" loading="lazy">
-          <div class="about-tag"><b>Todo dia</b><span>um motivo<br>para escolher bem.</span></div>
-          <div class="about-small"><img src="https://images.unsplash.com/photo-1543168256-418811576931?auto=format&fit=crop&w=500&q=80" alt="Sacola com produtos frescos" loading="lazy"></div>
-        </div>
-        <div class="about-copy">
-          <span class="eyebrow"><i></i> UM MERCADO FEITO PARA VOCÊ</span>
-          <h2>O cuidado de um mercado de bairro, com um toque <em>especial.</em></h2>
-          <p class="muted">O Mercado Vila Premium nasceu de uma ideia simples: deixar as compras do dia a dia mais leves, práticas e econômicas. Aqui, cada detalhe é pensado para receber bem você e sua família.</p>
-          <p class="muted">Da feira à despensa, reunimos variedade, qualidade e aquele atendimento próximo que faz você se sentir em casa.</p>
-          <a class="text-link" href="#contato">Venha conhecer <span>↗</span></a>
-          <div class="about-stats"><div><b>100%</b><small>carinho no atendimento</small></div><div><b>Todo dia</b><small>novas oportunidades</small></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section products-section" id="produtos">
-      <div class="container">
-        <div class="section-heading">
-          <div><span class="eyebrow"><i></i> ESCOLHAS DA VILA</span><h2>O que não pode<br>faltar na sua <em>casa.</em></h2></div>
-          <p class="muted heading-note">Uma seleção de itens para facilitar sua rotina. Pesquise, escolha e consulte a disponibilidade com a nossa equipe.</p>
-        </div>
-        <div class="product-tools">
-          <label class="search-box"><span>⌕</span><input id="product-search" type="search" placeholder="Buscar produto..." aria-label="Buscar produto"></label>
-          <div class="filters" role="group" aria-label="Filtrar produtos">
-            <button class="filter active" data-filter="todos">Todos</button><button class="filter" data-filter="mercearia">Mercearia</button><button class="filter" data-filter="hortifruti">Hortifruti</button><button class="filter" data-filter="bebidas">Bebidas</button><button class="filter" data-filter="padaria">Padaria</button><button class="filter" data-filter="limpeza">Limpeza</button>
-          </div>
-        </div>
-        <div class="product-grid" id="product-grid">
-          <article class="product-card" data-category="mercearia" data-name="Arroz tipo 1 5kg"><div class="product-photo"><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80" alt="Arroz em grãos" loading="lazy"><span class="product-label">Queridinho</span></div><div class="product-info"><small>MERCEARIA</small><h3>Arroz tipo 1 • 5 kg</h3><div class="price">R$ 24,90</div><a class="product-link" href="https://wa.me/5511987654321?text=Ol%C3%A1%2C%20quero%20consultar%20o%20Arroz%20tipo%201%20de%205kg." target="_blank" rel="noopener">Consultar produto <span>↗</span></a></div></article>
-          <article class="product-card" data-category="mercearia" data-name="Feijão carioca 1kg"><div class="product-photo"><img src="assets/feijao-carioca.webp" alt="Feijão carioca em grãos em uma tigela" loading="lazy"></div><div class="product-info"><small>MERCEARIA</small><h3>Feijão carioca • 1 kg</h3><div class="price">R$ 7,99</div><a class="product-link" href="https://wa.me/5511987654321?text=Ol%C3%A1%2C%20quero%20consultar%20o%20Feij%C3%A3o%20carioca." target="_blank" rel="noopener">Consultar produto <span>↗</span></a></div></article>
-          <article class="product-card" data-category="mercearia" data-name="Café torrado 500g"><div class="product-photo"><img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=600&q=80" alt="Café em grãos" loading="lazy"></div><div class="product-info"><small>MERCEARIA</small><h3>Café torrado • 500 g</h3><div class="price">R$ 19,90</div><a class="product-link" href="https://wa.me/5511987654321?text=Ol%C3%A1%2C%20quero%20consultar%20o%20Caf%C3%A9%20torrado." target="_blank" rel="noopener">Consultar produto <span>↗</span></a></div></article>
-          <article class="product-card" data-category="hortifruti" data-name="Banana nanica 1kg"><div class="product-photo"><img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80" alt="Bananas frescas" loading="lazy"><span class="product-label green-label">Fresquinho</span></div><div class="product-info"><small>HORTIFRUTI</small><h3>Banana nanica • 1 kg</h3><div class="price">R$ 5,99</div><a class="product-link" href="https://wa.me/5511987654321?text=Ol%C3%A1%2C%20quero%20consultar%20a%20Banana%20nanica." target="_blank" rel="noopener">Consultar produto <span>↗</span></a></div></article>
-          <article class="product-card" data-category="hortifruti" data-name="Tomate 1kg"><div class="product-photo"><img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=600&q=80" alt="Tomates vermelhos" loading="lazy"></div><div class="product-info"><small>HORTIFRUTI</small><h3>Tomate • 1 kg</h3><div class="price">R$ 6,49</div><a class="product-link" href="https://wa.me/5511987654321?text=Ol%C3%A1%2C%20quero%20consultar%20o%20Tomate." target="_blank" rel="noopener">Consultar produto <span>↗</span></a></div></article>
-          <article class="product-card" data-category="hortifruti" data-name="Morango bandeja"><div class="product-photo"><img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=600&q=80" alt="Morango fresco" loading="lazy"></div><div class="product-info"><small>HORTIFRUTI</small><h3>Morango • bandeja</h3><div class="price">R$ 8,90</div><a class="product-link" href="https://wa.me/5511987654321?text=Ol%C3%A1%2C%20quero%20consultar%20o%20Morango." target="_blank" rel="noopener">Consultar produto <span>↗</span></a></div></article>
-          <article class="product-card" data-category="bebidas" data-name="Refrigerante 2 litros"><div class="product-photo"><img src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=600&q=80" alt="Bebida gelada" loading="lazy"></div><div class="product-info"><small>BEBIDAS</small><h3>Refrigerante • 2 L</h3><div class="price">R$ 8,99</div><a class="product-link" href="https://wa.me/5511987654321?text=Ol%C3%A1%2C%20quero%20consultar%20o%20Refrigerante%20de%202L." target="_blank" rel="noopener">Consultar produto <span>↗</span></a></div></article>
-          <article class="product-card" data-category="bebidas" data-name="Suco integral 1 litro"><div class="product-photo"><img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=600&q=80" alt="Suco de laranja" loading="lazy"></div><div class="product-info"><small>BEBIDAS</small><h3>Suco integral • 1 L</h3><div class="price">R$ 11,90</div><a class="product-link" href="https://wa.me/5511987654321?text=Ol%C3%A1%2C%20quero%20consultar%20o%20Suco%20integral." target="_blank" rel="noopener">Consultar produto <span>↗</span></a></div></article>
-          <article class="product-card" data-category="padaria" data-name="Pão francês 1kg"><div class="product-photo"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="Pães frescos" loading="lazy"></div><div class="product-info"><small>PADARIA</small><h3>Pão francês • 1 kg</h3><div class="price">R$ 15,90</div><a class="product-link" href="https://wa.me/5511987654321?text=Ol%C3%A1%2C%20quero%20consultar%20o%20P%C3%A3o%20franc%C3%AAs." target="_blank" rel="noopener">Consultar produto <span>↗</span></a></div></article>
-          <article class="product-card" data-category="padaria" data-name="Pão de forma"><div class="product-photo"><img src="https://images.unsplash.com/photo-1598373182133-52452f7691ef?auto=format&fit=crop&w=600&q=80" alt="Pão de forma" loading="lazy"></div><div class="product-info"><small>PADARIA</small><h3>Pão de forma • pacote</h3><div class="price">R$ 8,49</div><a class="product-link" href="https://wa.me/5511987654321?text=Ol%C3%A1%2C%20quero%20consultar%20o%20P%C3%A3o%20de%20forma." target="_blank" rel="noopener">Consultar produto <span>↗</span></a></div></article>
-          <article class="product-card" data-category="limpeza" data-name="Detergente neutro 500ml"><div class="product-photo"><img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?auto=format&fit=crop&w=600&q=80" alt="Produtos de limpeza" loading="lazy"></div><div class="product-info"><small>LIMPEZA</small><h3>Detergente neutro • 500 ml</h3><div class="price">R$ 2,49</div><a class="product-link" href="https://wa.me/5511987654321?text=Ol%C3%A1%2C%20quero%20consultar%20o%20Detergente." target="_blank" rel="noopener">Consultar produto <span>↗</span></a></div></article>
-          <article class="product-card" data-category="limpeza" data-name="Amaciante 2 litros"><div class="product-photo"><img src="https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=600&q=80" alt="Frascos de produtos domésticos" loading="lazy"></div><div class="product-info"><small>LIMPEZA</small><h3>Amaciante • 2 L</h3><div class="price">R$ 12,90</div><a class="product-link" href="https://wa.me/5511987654321?text=Ol%C3%A1%2C%20quero%20consultar%20o%20Amaciante." target="_blank" rel="noopener">Consultar produto <span>↗</span></a></div></article>
-        </div>
-        <p class="empty-state" id="empty-state" hidden>Nenhum produto encontrado. Tente outro termo ou categoria.</p>
-        <p class="disclaimer">* Preços e imagens ilustrativos, criados exclusivamente para demonstração do projeto.</p>
-      </div>
-    </section>
-
-    <section class="offers-section" id="ofertas">
-      <div class="container offers-wrap">
-        <div class="offers-intro"><span class="eyebrow light"><i></i> OFERTAS DA VILA</span><h2>Seu carrinho<br>mais <em>leve.</em></h2><p>Boas escolhas e preços especiais para deixar sua semana ainda melhor.</p><a class="btn btn-yellow" href="https://wa.me/5511987654321?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20as%20ofertas." target="_blank" rel="noopener">Quero aproveitar <span>↗</span></a></div>
-        <div class="offer-cards">
-          <article class="offer-card"><span class="discount">-16%</span><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=500&q=80" alt="Arroz" loading="lazy"><small>MERCEARIA</small><h3>Arroz tipo 1 • 5 kg</h3><div><del>R$ 29,90</del><b>R$ 24,90</b></div></article>
-          <article class="offer-card"><span class="discount">-20%</span><img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=500&q=80" alt="Bananas" loading="lazy"><small>HORTIFRUTI</small><h3>Banana nanica • 1 kg</h3><div><del>R$ 7,49</del><b>R$ 5,99</b></div></article>
-          <article class="offer-card"><span class="discount">-10%</span><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=80" alt="Pães" loading="lazy"><small>PADARIA</small><h3>Pão francês • 1 kg</h3><div><del>R$ 17,70</del><b>R$ 15,90</b></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section benefits-section">
-      <div class="container">
-        <div class="center-heading"><span class="eyebrow"><i></i> POR QUE ESCOLHER A VILA?</span><h2>Pequenos detalhes que fazem<br>uma grande <em>diferença.</em></h2></div>
-        <div class="benefit-grid">
-          <article><span class="benefit-icon">✿</span><h3>Qualidade em primeiro lugar</h3><p>Produtos selecionados com atenção para você levar o melhor para casa.</p></article>
-          <article><span class="benefit-icon">％</span><h3>Economia de verdade</h3><p>Ofertas especiais e opções para cuidar bem do seu orçamento.</p></article>
-          <article><span class="benefit-icon">⌖</span><h3>Praticidade no bairro</h3><p>O essencial para sua rotina em um só lugar, pertinho de você.</p></article>
-          <article><span class="benefit-icon">♡</span><h3>Atendimento acolhedor</h3><p>Uma equipe pronta para ajudar e tornar suas compras mais agradáveis.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="testimonials-section">
-      <div class="container testimonial-wrap">
-        <div><span class="eyebrow light"><i></i> QUEM CONHECE, GOSTA</span><h2>Uma relação de confiança,<br>construída <em>todo dia.</em></h2><p>O melhor reconhecimento é saber que fazemos parte da rotina de quem mora por aqui.</p></div>
-        <div class="quote-card"><div class="stars">★★★★★</div><blockquote>“Um mercado muito organizado, com produtos bons e um atendimento que faz a gente querer voltar.”</blockquote><div class="quote-person"><span>MA</span><div><b>Mariana A.</b><small>Cliente da Vila</small></div></div><div class="quote-count">01 <span>—</span> 03</div></div>
-      </div>
-    </section>
-
-    <section class="contact-section section" id="contato">
-      <div class="container contact-grid">
-        <div class="contact-copy"><span class="eyebrow"><i></i> ESTAMOS POR AQUI</span><h2>Seu mercado.<br>Seu bairro.<br><em>Sua Vila.</em></h2><p class="muted">Tem alguma dúvida ou quer consultar um produto? Nossa equipe está pronta para conversar com você.</p><a class="btn btn-green" href="https://wa.me/5511987654321?text=Ol%C3%A1%21%20Vim%20pelo%20site%20do%20Mercado%20Vila%20Premium." target="_blank" rel="noopener"><span class="wa-icon">◉</span> Chamar no WhatsApp <span>↗</span></a></div>
-        <div class="contact-card">
-          <div class="contact-item"><span class="contact-symbol">⌖</span><div><small>ENDEREÇO</small><b>Rua das Acácias, 245 — Vila Aurora</b><p>São Paulo — SP (endereço fictício)</p></div></div>
-          <div class="contact-item"><span class="contact-symbol">◷</span><div><small>HORÁRIO DE FUNCIONAMENTO</small><b>Segunda a sábado: 7h às 21h</b><p>Domingos e feriados: 8h às 14h</p></div></div>
-          <div class="contact-item"><span class="contact-symbol">☎</span><div><small>TELEFONE / WHATSAPP</small><b>(11) 3456-7890</b><p>WhatsApp: (11) 98765-4321 • Atendimento e informações</p></div></div>
-          <div class="contact-item"><span class="contact-symbol">✉</span><div><small>E-MAIL</small><b>contato@mercadovilapremium.example</b><p>Canal de atendimento</p></div></div><div class="contact-bottom"><span>VILA PREMIUM</span><span>Feito com carinho para o seu dia. ✳</span></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  
-<footer class="site-footer">
-  <div class="container footer-content">
-    <div class="footer-brand">
-      <h2>Mercado Vila Premium</h2>
-      <p>Qualidade, praticidade e economia perto de você.</p>
     </div>
-    <div class="footer-info">
-      <h3>Informações da empresa</h3>
-      <p><strong>Endereço:</strong> Rua das Acácias, 245 — Vila Aurora, São Paulo/SP</p>
-      <p><strong>Telefone:</strong> (11) 3456-7890</p>
-      <p><strong>WhatsApp:</strong> (11) 98765-4321</p>
-      <p><strong>E-mail:</strong> contato@mercadovilapremium.example</p>
-      <p><strong>CNPJ:</strong> 48.271.639/0001-00</p>
+
+    <!-- Carrinho Lateral Drawer -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-basket-shopping"></i> Seu Carrinho</h3>
+            <button class="close-cart" id="closeCart" aria-label="Fechar Carrinho"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="free-shipping-bar">
+            <div id="shippingText">Faltam R$ 100,00 para Frete Grátis!</div>
+            <div class="progress-track">
+                <div class="progress-fill" id="shippingProgress"></div>
+            </div>
+        </div>
+        <div class="cart-items" id="cartItemsList">
+            <div class="cart-empty">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <p>Seu carrinho está vazio.</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Total:</span>
+                <span id="cartTotalPrice">R$ 0,00</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" id="checkoutBtn" style="background-color: #25d366;" onclick="checkoutWhatsApp()">
+                <i class="fa-brands fa-whatsapp"></i> Finalizar Pedido no WhatsApp
+            </button>
+        </div>
     </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© 2026 Mercado Vila Premium. Todos os direitos reservados.</p>
-    <small>Dados de contato fictícios para demonstração do projeto.</small>
-  </div>
-</footer>
 
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <div class="logo-icon-box">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="brand-name">Vila Premium</span>
+                    <span class="brand-sub">Mercado & Hortifrúti</span>
+                </div>
+            </a>
+            
+            <nav class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active">Início</a></li>
+                    <li><a href="#sobre" class="nav-link">Sobre</a></li>
+                    <li><a href="#produtos" class="nav-link">Produtos</a></li>
+                    <li><a href="#ofertas" class="nav-link">Ofertas</a></li>
+                    <li><a href="#diferenciais" class="nav-link">Diferenciais</a></li>
+                    <li><a href="#avaliacoes" class="nav-link">Avaliações</a></li>
+                    <li><a href="#contato" class="nav-link">Contato</a></li>
+                </ul>
+            </nav>
 
-  <a class="floating-whatsapp" href="https://wa.me/5511987654321?text=Ol%C3%A1%21%20Vim%20pelo%20site%20do%20Mercado%20Vila%20Premium." target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp">◉</a>
-  <button class="back-top" id="back-top" aria-label="Voltar ao topo">↑</button>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+            <div class="header-actions">
+                <button type="button" class="cart-btn" id="cartBtn" aria-label="Abrir Carrinho">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <a href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido%20ou%20tirar%20dúvidas." target="_blank" class="btn-whatsapp-header">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="hero-badge"><i class="fa-solid fa-star"></i> O melhor da vizinhança na sua mesa</span>
+                <h1 class="hero-title">Frescor, Qualidade e <span>Economia</span> Todo Dia!</h1>
+                <p class="hero-description">No <strong>Mercado Vila Premium</strong> você encontra hortifrúti fresco selecionado, padaria quentinha, açougue e tudo o que sua família precisa com entrega rápida.</p>
+                <div class="hero-buttons">
+                    <a href="#ofertas" class="btn btn-primary">Ver Ofertas da Semana <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#produtos" class="btn btn-outline"><i class="fa-solid fa-basket-shopping"></i> Explorar Prateleiras</a>
+                </div>
+                <div class="hero-features">
+                    <div class="feature-tag"><i class="fa-solid fa-truck-fast"></i> Entrega Rápida</div>
+                    <div class="feature-tag"><i class="fa-solid fa-shield-halved"></i> Garantia de Frescor</div>
+                    <div class="feature-tag"><i class="fa-solid fa-award"></i> Atendimento 5 Estrelas</div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80" alt="Supermercado Vila Premium" />
+                <div class="floating-badge">
+                    <i class="fa-solid fa-percent"></i>
+                    <div>
+                        <strong>Descontos Diários</strong>
+                        <span>Economize de verdade</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre o Mercado -->
+    <section class="about" id="sobre">
+        <div class="container about-container">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=700&q=80" alt="Interior do Mercado Vila Premium">
+                <div class="about-experience">
+                    <h3>+15</h3>
+                    <p>Anos de Tradição e Confiança</p>
+                </div>
+            </div>
+            <div class="about-content">
+                <span class="section-subtitle">Quem Somos</span>
+                <h2 class="section-title">Tradição, Qualidade e Carinho com a Vizinhança</h2>
+                <p>Fundado com o propósito de facilitar o dia a dia das famílias da nossa região, o <strong>Mercado Vila Premium</strong> nasceu da paixão por servir bem. Unimos a praticidade de um mercado de bairro com a variedade e o rigor na seleção de produtos.</p>
+                
+                <div class="about-grid">
+                    <div class="about-box">
+                        <i class="fa-solid fa-bullseye"></i>
+                        <div>
+                            <h4>Nossa Missão</h4>
+                            <p>Oferecer produtos frescos e de alta qualidade com preços justos, proporcionando uma experiência de compra acolhedora.</p>
+                        </div>
+                    </div>
+                    <div class="about-box">
+                        <i class="fa-solid fa-eye"></i>
+                        <div>
+                            <h4>Nossa Visão</h4>
+                            <p>Ser o supermercado de referência em nossa região, reconhecido pela excelência no atendimento e compromisso comunitário.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produtos em Destaque -->
+    <section class="products" id="produtos">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Nossas Prateleiras</span>
+                <h2 class="section-title">Produtos em Destaque</h2>
+                <p class="section-desc">Confira nossa seleção de produtos de altíssima qualidade para sua casa.</p>
+            </div>
+
+            <!-- Filtros e Busca -->
+            <div class="filter-bar">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Pesquisar produto (ex: arroz, feijão, café, leite)...">
+                </div>
+                <div class="category-filters">
+                    <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+                    <button type="button" class="filter-btn" data-filter="hortifruti">Hortifrúti</button>
+                    <button type="button" class="filter-btn" data-filter="bebidas">Bebidas</button>
+                    <button type="button" class="filter-btn" data-filter="mercearia">Mercearia</button>
+                    <button type="button" class="filter-btn" data-filter="padaria">Padaria</button>
+                    <button type="button" class="filter-btn" data-filter="limpeza">Limpeza</button>
+                </div>
+            </div>
+
+            <!-- Grid de Produtos -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Produto 1: Arroz -->
+                <div class="product-card" data-category="mercearia" data-name="Arroz Branco Tipo 1 (5 kg)" data-price="24.90" data-img="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80">
+                    <div class="product-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80" alt="Arroz Branco Tipo 1">
+                    </div>
+                    <div class="product-info">
+                        <h3>Arroz Branco Tipo 1 (5 kg)</h3>
+                        <p class="product-desc">Grãos selecionados, soltinhos e saborosos.</p>
+                        <div class="product-footer">
+                            <span class="price">R$ 24,90</span>
+                            <button type="button" class="btn-add-cart" onclick="addToCart('Arroz Branco Tipo 1 (5 kg)', 24.90, 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80')">
+                                <i class="fa-solid fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 2: Feijão Carioca -->
+                <div class="product-card" data-category="mercearia" data-name="Feijão Carioca (1 kg)" data-price="7.99" data-img="https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?auto=format&fit=crop&w=400&q=80">
+                    <div class="product-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?auto=format&fit=crop&w=400&q=80" alt="Feijão Carioca">
+                    </div>
+                    <div class="product-info">
+                        <h3>Feijão Carioca (1 kg)</h3>
+                        <p class="product-desc">Caldo grosso e cozimento rápido.</p>
+                        <div class="product-footer">
+                            <span class="price">R$ 7,99</span>
+                            <button type="button" class="btn-add-cart" onclick="addToCart('Feijão Carioca (1 kg)', 7.99, 'https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?auto=format&fit=crop&w=400&q=80')">
+                                <i class="fa-solid fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 3: Óleo de Soja -->
+                <div class="product-card" data-category="mercearia" data-name="Óleo de Soja (900 ml)" data-price="6.49" data-img="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=80">
+                    <div class="product-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=80" alt="Óleo de Soja">
+                    </div>
+                    <div class="product-info">
+                        <h3>Óleo de Soja (900 ml)</h3>
+                        <p class="product-desc">Ideal para frituras e refogados leves.</p>
+                        <div class="product-footer">
+                            <span class="price">R$ 6,49</span>
+                            <button type="button" class="btn-add-cart" onclick="addToCart('Óleo de Soja (900 ml)', 6.49, 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=80')">
+                                <i class="fa-solid fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 4: Leite Integral -->
+                <div class="product-card" data-category="bebidas" data-name="Leite Integral (1 Litro)" data-price="4.99" data-img="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=80">
+                    <div class="product-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=80" alt="Leite Integral">
+                    </div>
+                    <div class="product-info">
+                        <h3>Leite Integral (1 Litro)</h3>
+                        <p class="product-desc">Rico em cálcio e nutrientes essenciais.</p>
+                        <div class="product-footer">
+                            <span class="price">R$ 4,99</span>
+                            <button type="button" class="btn-add-cart" onclick="addToCart('Leite Integral (1 Litro)', 4.99, 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=80')">
+                                <i class="fa-solid fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 5: Café Torrado e Moído -->
+                <div class="product-card" data-category="mercearia" data-name="Café Torrado e Moído (500 g)" data-price="19.90" data-img="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=400&q=80">
+                    <div class="product-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=400&q=80" alt="Café Torrado e Moído">
+                    </div>
+                    <div class="product-info">
+                        <h3>Café Torrado e Moído (500 g)</h3>
+                        <p class="product-desc">Aroma intenso e sabor inconfundível.</p>
+                        <div class="product-footer">
+                            <span class="price">R$ 19,90</span>
+                            <button type="button" class="btn-add-cart" onclick="addToCart('Café Torrado e Moído (500 g)', 19.90, 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=400&q=80')">
+                                <i class="fa-solid fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 6: Açúcar Cristal -->
+                <div class="product-card" data-category="mercearia" data-name="Açúcar Cristal (1 kg)" data-price="4.49" data-img="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=400&q=80">
+                    <div class="product-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=400&q=80" alt="Açúcar Cristal">
+                    </div>
+                    <div class="product-info">
+                        <h3>Açúcar Cristal (1 kg)</h3>
+                        <p class="product-desc">Perfeito para o preparo de doces e bebidas.</p>
+                        <div class="product-footer">
+                            <span class="price">R$ 4,49</span>
+                            <button type="button" class="btn-add-cart" onclick="addToCart('Açúcar Cristal (1 kg)', 4.49, 'https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=400&q=80')">
+                                <i class="fa-solid fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 7: Banana Nanica -->
+                <div class="product-card" data-category="hortifruti" data-name="Banana Nanica (1 kg)" data-price="5.99" data-img="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=400&q=80">
+                    <div class="product-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=400&q=80" alt="Banana Nanica">
+                    </div>
+                    <div class="product-info">
+                        <h3>Banana Nanica (1 kg)</h3>
+                        <p class="product-desc">Fresquinhas, doces e selecionadas.</p>
+                        <div class="product-footer">
+                            <span class="price">R$ 5,99</span>
+                            <button type="button" class="btn-add-cart" onclick="addToCart('Banana Nanica (1 kg)', 5.99, 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=400&q=80')">
+                                <i class="fa-solid fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 8: Pão Francês -->
+                <div class="product-card" data-category="padaria" data-name="Pão Francês Fresquinho (1 kg)" data-price="14.99" data-img="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80">
+                    <div class="product-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80" alt="Pão Francês">
+                    </div>
+                    <div class="product-info">
+                        <h3>Pão Francês Fresquinho (1 kg)</h3>
+                        <p class="product-desc">Assado várias vezes ao dia. Crocante por fora e macio por dentro.</p>
+                        <div class="product-footer">
+                            <span class="price">R$ 14,99</span>
+                            <button type="button" class="btn-add-cart" onclick="addToCart('Pão Francês Fresquinho (1 kg)', 14.99, 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80')">
+                                <i class="fa-solid fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mensagem se nenhum produto for encontrado -->
+            <div id="noResults" class="no-results" style="display: none;">
+                <i class="fa-solid fa-face-sad-tear"></i>
+                <h3>Nenhum produto encontrado</h3>
+                <p>Tente buscar por outro termo ou categoria.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ofertas Especiais com Cronômetro -->
+    <section class="offers" id="ofertas">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Economia Garantida</span>
+                <h2 class="section-title">Ofertas Especiais da Semana</h2>
+                <p class="section-desc">Aproveite os descontos imperdíveis antes que o tempo acabe!</p>
+            </div>
+
+            <!-- Cronômetro -->
+            <div class="countdown-container">
+                <div class="countdown-box">
+                    <span id="days">02</span>
+                    <p>Dias</p>
+                </div>
+                <div class="countdown-box">
+                    <span id="hours">14</span>
+                    <p>Horas</p>
+                </div>
+                <div class="countdown-box">
+                    <span id="minutes">45</span>
+                    <p>Min</p>
+                </div>
+                <div class="countdown-box">
+                    <span id="seconds">30</span>
+                    <p>Seg</p>
+                </div>
+            </div>
+
+            <div class="offers-grid">
+                <!-- Oferta 1 -->
+                <div class="offer-card">
+                    <span class="discount-badge">20% OFF</span>
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80" alt="Kit Churrasco Família">
+                    <div class="offer-info">
+                        <h3>Kit Churrasco Família (Picanha + Coração)</h3>
+                        <div class="price-box">
+                            <span class="old-price">R$ 89,90</span>
+                            <span class="new-price">R$ 71,90</span>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-block" onclick="addToCart('Kit Churrasco Família', 71.90, 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80')">
+                            <i class="fa-solid fa-bag-shopping"></i> Garantir na Oferta
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Oferta 2 -->
+                <div class="offer-card">
+                    <span class="discount-badge">25% OFF</span>
+                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=400&q=80" alt="Caixa de Bombons Diversos">
+                    <div class="offer-info">
+                        <h3>Caixa de Bombons Diversos (400g)</h3>
+                        <div class="price-box">
+                            <span class="old-price">R$ 15,90</span>
+                            <span class="new-price">R$ 11,90</span>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-block" onclick="addToCart('Caixa de Bombons Diversos (400g)', 11.90, 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=400&q=80')">
+                            <i class="fa-solid fa-bag-shopping"></i> Garantir na Oferta
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Oferta 3 -->
+                <div class="offer-card">
+                    <span class="discount-badge">30% OFF</span>
+                    <img src="https://images.unsplash.com/photo-1527773780581-4282f1ea30c5?auto=format&fit=crop&w=400&q=80" alt="Azeite de Oliva Extra Virgem">
+                    <div class="offer-info">
+                        <h3>Azeite de Oliva Extra Virgem (500ml)</h3>
+                        <div class="price-box">
+                            <span class="old-price">R$ 39,90</span>
+                            <span class="new-price">R$ 27,90</span>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-block" onclick="addToCart('Azeite de Oliva Extra Virgem (500ml)', 27.90, 'https://images.unsplash.com/photo-1527773780581-4282f1ea30c5?auto=format&fit=crop&w=400&q=80')">
+                            <i class="fa-solid fa-bag-shopping"></i> Garantir na Oferta
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section class="differentials" id="diferenciais">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Por que nos escolher?</span>
+                <h2 class="section-title">Nossos Diferenciais</h2>
+                <p class="section-desc">Trabalhamos diariamente para superar suas expectativas em cada detalhe.</p>
+            </div>
+
+            <div class="diff-grid">
+                <div class="diff-card">
+                    <div class="diff-icon"><i class="fa-solid fa-seedling"></i></div>
+                    <h3>Qualidade Superior</h3>
+                    <p>Hortifrúti renovado diariamente direto dos produtores parceiros, garantindo sabor e durabilidade.</p>
+                </div>
+                <div class="diff-card">
+                    <div class="diff-icon"><i class="fa-solid fa-wallet"></i></div>
+                    <h3>Economia Real</h3>
+                    <p>Preços justos, ofertas semanais e clube de vantagens para você economizar em todas as compras.</p>
+                </div>
+                <div class="diff-card">
+                    <div class="diff-icon"><i class="fa-solid fa-clock"></i></div>
+                    <h3>Praticidade</h3>
+                    <p>Localização privilegiada no bairro, estacionamento próprio e pedidos rápidos pelo WhatsApp.</p>
+                </div>
+                <div class="diff-card">
+                    <div class="diff-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+                    <h3>Atendimento Humanizado</h3>
+                    <p>Nossa equipe conhece você pelo nome. Aqui você é tratado como membro da família Vila Premium.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avaliações dos Clientes -->
+    <section class="testimonials" id="avaliacoes">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Depoimentos</span>
+                <h2 class="section-title">O que dizem nossos clientes</h2>
+                <p class="section-desc">A satisfação de quem compra conosco é o nosso maior orgulho.</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p>"O mercado da minha vida! As verduras e frutas são sempre fresquinhas, parecem colhidas na hora. O atendimento via WhatsApp é super ágil."</p>
+                    </div>
+                    <div class="client-info">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" alt="Mariana Souza">
+                        <div>
+                            <h4>Mariana Souza</h4>
+                            <span>Moradora do Bairro</span>
+                            <div class="verified-badge"><i class="fa-solid fa-circle-check"></i> Compra Verificada</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p>"Preços justos e economia de verdade nas ofertas de quarta e sábado. O pão francês da padaria é o melhor da região, sempre quentinho."</p>
+                    </div>
+                    <div class="client-info">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Carlos Eduardo">
+                        <div>
+                            <h4>Carlos Eduardo</h4>
+                            <span>Cliente Fiel</span>
+                            <div class="verified-badge"><i class="fa-solid fa-circle-check"></i> Compra Verificada</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p>"Facilidade incrível para fazer compras rápidas. Peço pelo WhatsApp e em poucos minutos recebo tudo em casa bem embalado e certinho. Nota 10!"</p>
+                    </div>
+                    <div class="client-info">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80" alt="Ana Paula Mendes">
+                        <div>
+                            <h4>Ana Paula Mendes</h4>
+                            <span>Cliente Vila Premium</span>
+                            <div class="verified-badge"><i class="fa-solid fa-circle-check"></i> Compra Verificada</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato e Localização -->
+    <section class="contact" id="contato">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Fale Conosco</span>
+                <h2 class="section-title">Venha nos Visitar ou Peça Online</h2>
+                <p class="section-desc">Estamos de portas abertas para receber você e sua família.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info-box">
+                    <h3>Informações de Contato</h3>
+                    <p>Tem dúvidas, sugestões ou quer fazer seu pedido com entrega rápida? Entre em contato agora mesmo!</p>
+                    
+                    <ul class="contact-list">
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <strong>Endereço:</strong>
+                                <span>Av. das Palmeiras, 1000 - Vila Nova, São Paulo - SP</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <strong>Telefone / Fixo:</strong>
+                                <span>(11) 3456-7890</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <div>
+                                <strong>WhatsApp de Atendimento:</strong>
+                                <span>(11) 99999-9999</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-clock"></i>
+                            <div>
+                                <strong>Horário de Funcionamento:</strong>
+                                <span>Segunda a Sábado: das 07h às 21h<br>Domingos e Feriados: das 07h às 14h</span>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <a href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20tirar%20dúvidas%20sobre%20entregas." target="_blank" class="btn btn-primary btn-block">
+                        <i class="fa-brands fa-whatsapp"></i> Abrir Chat no WhatsApp
+                    </a>
+                </div>
+
+                <div class="map-box">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.197711403061!2d-46.65511472373977!3d-23.56138487879957!2m3!1f0!2f0!3f0!3m2!1f1024!2f768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f4331f2f9b7c1!2sAv.%20Paulista%2C%20São%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Localização Mercado Vila Premium"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="#home" class="logo footer-logo">
+                    <div class="logo-icon-box">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="brand-name">Vila Premium</span>
+                        <span class="brand-sub">Mercado & Hortifrúti</span>
+                    </div>
+                </a>
+                <p>Seu supermercado de confiança na vizinhança. Qualidade, economia e carinho em cada detalhe para você e sua família.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://wa.me/5511999999999" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Links Rápidos</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#sobre">Sobre o Mercado</a></li>
+                    <li><a href="#produtos">Produtos</a></li>
+                    <li><a href="#ofertas">Ofertas Especiais</a></li>
+                    <li><a href="#diferenciais">Diferenciais</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Categorias</h4>
+                <ul class="footer-links">
+                    <li><a href="#produtos" onclick="selectCategory('hortifruti')">Hortifrúti Fresco</a></li>
+                    <li><a href="#produtos" onclick="selectCategory('bebidas')">Bebidas & Adega</a></li>
+                    <li><a href="#produtos" onclick="selectCategory('mercearia')">Mercearia Geral</a></li>
+                    <li><a href="#produtos" onclick="selectCategory('padaria')">Padaria & Confeitaria</a></li>
+                    <li><a href="#produtos" onclick="selectCategory('limpeza')">Produtos de Limpeza</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Boletim de Ofertas</h4>
+                <p>Cadastre seu e-mail para receber nossas promoções semanais em primeira mão.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" id="newsletterEmail" placeholder="Seu melhor e-mail" required>
+                    <button type="submit" aria-label="Inscrever"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Mercado Vila Premium. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botão Voltar ao Topo -->
+    <a href="#home" class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-arrow-up"></i>
+    </a>
+
+    <!-- JAVASCRIPT: CARRINHO INTERATIVO, DRAWER, FILTROS, CRONÔMETRO E GSAP -->
+    <script>
+        let cart = [];
+
+        function addToCart(name, price, img) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ name, price, img, qty: 1 });
+            }
+            updateCartUI();
+            openCartDrawer();
+        }
+
+        function updateCartUI() {
+            const cartBadge = document.getElementById('cartBadge');
+            const cartItemsList = document.getElementById('cartItemsList');
+            const cartTotalPrice = document.getElementById('cartTotalPrice');
+            const shippingText = document.getElementById('shippingText');
+            const shippingProgress = document.getElementById('shippingProgress');
+
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            cartBadge.textContent = totalCount;
+            cartTotalPrice.textContent = totalPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+            const freeShippingGoal = 100.00;
+            const progress = Math.min((totalPrice / freeShippingGoal) * 100, 100);
+            shippingProgress.style.width = progress + '%';
+
+            if (totalPrice >= freeShippingGoal) {
+                shippingText.innerHTML = '🎉 Parabéns! Você ganhou <strong>Frete Grátis</strong>!';
+            } else {
+                const diff = (freeShippingGoal - totalPrice).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                shippingText.innerHTML = `Faltam <strong>${diff}</strong> para Frete Grátis!`;
+            }
+
+            if (cart.length === 0) {
+                cartItemsList.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <p>Seu carrinho está vazio.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            cartItemsList.innerHTML = cart.map((item, index) => `
+                <div class="cart-item">
+                    <img src="${item.img}" alt="${item.name}">
+                    <div class="cart-item-details">
+                        <h4>${item.name}</h4>
+                        <span>R$ ${(item.price * item.qty).toFixed(2).replace('.', ',')}</span>
+                        <div class="cart-item-controls">
+                            <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
+                            <span>${item.qty}</span>
+                            <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="remove-item" onclick="removeItem(${index})" aria-label="Remover"><i class="fa-solid fa-trash-can"></i></button>
+                </div>
+            `).join('');
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function openCartDrawer() {
+            document.getElementById('cartDrawer').classList.add('open');
+            document.getElementById('cartOverlay').classList.add('open');
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cartDrawer').classList.remove('open');
+            document.getElementById('cartOverlay').classList.remove('open');
+        }
+
+        document.getElementById('cartBtn').addEventListener('click', openCartDrawer);
+        document.getElementById('closeCart').addEventListener('click', closeCartDrawer);
+        document.getElementById('cartOverlay').addEventListener('click', closeCartDrawer);
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) return;
+            let message = "Olá! Gostaria de fazer o seguinte pedido no Mercado Vila Premium:\n\n";
+            cart.forEach(item => {
+                message += `- ${item.qty}x ${item.name} (R$ ${(item.price * item.qty).toFixed(2).replace('.', ',')})\n`;
+            });
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            message += `\n*Total do Pedido:* R$ ${total.toFixed(2).replace('.', ',')}\n\nPor favor, confirmem a entrega!`;
+            
+            const url = `https://wa.me/5511999999999?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        function openModal(title, message) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('customModal').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').classList.remove('open');
+        }
+
+        function selectCategory(category) {
+            const btn = document.querySelector(`.filter-btn[data-filter="${category}"]`);
+            if (btn) btn.click();
+        }
+
+        function updateCountdown() {
+            const future = new Date().getTime() + (2 * 24 * 60 * 60 * 1000) + (14 * 60 * 60 * 1000);
+            const now = new Date().getTime();
+            const distance = future - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = menuToggle.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-xmark');
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    const icon = menuToggle.querySelector('i');
+                    icon.classList.add('fa-bars');
+                    icon.classList.remove('fa-xmark');
+                });
+            });
+
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const productCards = document.querySelectorAll('.product-card');
+            const searchInput = document.getElementById('searchInput');
+            const noResults = document.getElementById('noResults');
+
+            function filterProducts() {
+                const activeBtn = document.querySelector('.filter-btn.active');
+                const activeCategory = activeBtn ? activeBtn.getAttribute('data-filter') : 'all';
+                const searchText = searchInput.value.toLowerCase().trim();
+                let visibleCount = 0;
+
+                productCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    const desc = card.querySelector('.product-desc').textContent.toLowerCase();
+
+                    const matchesCategory = (activeCategory === 'all' || category === activeCategory);
+                    const matchesSearch = (title.includes(searchText) || desc.includes(searchText));
+
+                    if (matchesCategory && matchesSearch) {
+                        card.style.display = 'flex';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+            }
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    filterProducts();
+                });
+            });
+
+            if (searchInput) {
+                searchInput.addEventListener('input', filterProducts);
+            }
+
+            const backToTop = document.getElementById('backToTop');
+            const header = document.getElementById('header');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTop.classList.add('show');
+                    header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.08)';
+                } else {
+                    backToTop.classList.remove('show');
+                    header.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.05)';
+                }
+            });
+
+            const newsletterForm = document.getElementById('newsletterForm');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const email = document.getElementById('newsletterEmail').value;
+                    openModal('Inscrição Confirmada!', `O e-mail ${email} foi cadastrado com sucesso para receber as ofertas semanais.`);
+                    newsletterForm.reset();
+                });
+            }
+
+            if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                gsap.registerPlugin(ScrollTrigger);
+
+                gsap.from('.hero-badge', { opacity: 0, y: -20, duration: 0.7, delay: 0.1 });
+                gsap.from('.hero-title', { opacity: 0, y: 25, duration: 0.7, delay: 0.25 });
+                gsap.from('.hero-description', { opacity: 0, y: 25, duration: 0.7, delay: 0.4 });
+                gsap.from('.hero-buttons', { opacity: 0, y: 25, duration: 0.7, delay: 0.55 });
+                gsap.from('.hero-image', { opacity: 0, scale: 0.94, duration: 0.9, delay: 0.35 });
+
+                gsap.utils.toArray('.section-header').forEach(secHeader => {
+                    gsap.from(secHeader, {
+                        scrollTrigger: {
+                            trigger: secHeader,
+                            start: 'top 88%',
+                            toggleActions: 'play none none none'
+                        },
+                        opacity: 0,
+                        y: 25,
+                        duration: 0.7
+                    });
+                });
+            }
+        });
+    </script>
 </body>
 </html>
