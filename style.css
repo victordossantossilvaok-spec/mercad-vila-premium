@@ -51,20 +51,23 @@ ul {
 }
 
 /* ==========================================================================
-   TOP BAR DE AVISOS / ATENÇÃO
+   TOP BAR DE AVISOS / ATENÇÃO (Altura fixa de 45px)
    ========================================================================== */
 .top-bar {
     background: linear-gradient(90deg, var(--primary-dark), var(--primary-main));
     color: #ffffff;
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     font-weight: 500;
-    padding: 10px 0;
-    text-align: center;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 1001;
+    letter-spacing: 0.3px;
 }
 
 .top-bar span {
@@ -117,16 +120,16 @@ ul {
 }
 
 /* ==========================================================================
-   HEADER / NAVEGAÇÃO
+   HEADER / NAVEGAÇÃO (Posicionado perfeitamente abaixo da top-bar)
    ========================================================================== */
 .header {
     position: fixed;
-    top: 41px;
+    top: 45px; /* Exatamente a altura da top-bar para evitar sobreposição */
     left: 0;
     width: 100%;
-    background-color: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
     z-index: 1000;
     transition: var(--transition);
 }
@@ -135,7 +138,7 @@ ul {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 88px;
+    height: 90px; /* Altura generosa e limpa */
 }
 
 .logo {
@@ -145,30 +148,30 @@ ul {
 }
 
 .logo-icon-box {
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
     background: linear-gradient(135deg, var(--primary-dark), var(--primary-main));
-    border-radius: 12px;
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(6, 78, 59, 0.25);
+    box-shadow: 0 4px 14px rgba(6, 78, 59, 0.25);
 }
 
 .logo-icon-box i {
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     color: #fde047;
 }
 
 .brand-name {
-    font-size: 1.3rem;
+    font-size: 1.35rem;
     font-weight: 800;
     color: var(--primary-dark);
     line-height: 1.1;
 }
 
 .brand-sub {
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     font-weight: 600;
     color: var(--primary-light);
     letter-spacing: 0.8px;
@@ -178,16 +181,16 @@ ul {
 .nav-list {
     display: flex;
     align-items: center;
-    gap: 32px;
+    gap: 36px;
 }
 
 .nav-link {
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: var(--text-main);
     transition: var(--transition);
     position: relative;
-    padding: 4px 0;
+    padding: 6px 0;
 }
 
 .nav-link:hover, .nav-link.active {
@@ -197,7 +200,7 @@ ul {
 .nav-link::after {
     content: '';
     position: absolute;
-    bottom: -2px;
+    bottom: 0;
     left: 0;
     width: 0;
     height: 2px;
@@ -212,7 +215,7 @@ ul {
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 18px;
 }
 
 .cart-btn {
@@ -220,9 +223,9 @@ ul {
     background: var(--bg-cream);
     border: 1px solid var(--border-color);
     color: var(--primary-dark);
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -233,6 +236,7 @@ ul {
 .cart-btn:hover {
     border-color: var(--primary-main);
     background: #ffffff;
+    transform: translateY(-2px);
 }
 
 .cart-badge {
@@ -255,15 +259,15 @@ ul {
 .btn-whatsapp-header {
     background-color: #25d366;
     color: white;
-    padding: 10px 18px;
-    border-radius: 12px;
+    padding: 11px 20px;
+    border-radius: 14px;
     font-weight: 600;
-    font-size: 0.92rem;
+    font-size: 0.95rem;
     display: flex;
     align-items: center;
     gap: 8px;
     transition: var(--transition);
-    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.25);
 }
 
 .btn-whatsapp-header:hover {
@@ -273,18 +277,30 @@ ul {
 
 .menu-toggle {
     display: none;
-    font-size: 1.5rem;
+    width: 50px;
+    height: 50px;
+    background: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    font-size: 1.4rem;
     color: var(--primary-dark);
     cursor: pointer;
-    background: none;
-    border: none;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.menu-toggle:hover {
+    background-color: var(--primary-main);
+    color: #ffffff;
+    border-color: var(--primary-main);
 }
 
 /* ==========================================================================
-   HERO SECTION
+   HERO SECTION (Padding superior exato para compensar top-bar + header)
    ========================================================================== */
 .hero {
-    padding-top: 170px;
+    padding-top: 175px; /* 45px (top-bar) + 90px (header) + 40px de respiro */
     padding-bottom: 100px;
     background: linear-gradient(135deg, var(--bg-cream) 0%, #ffffff 100%);
     position: relative;
@@ -1487,7 +1503,7 @@ section {
 }
 
 /* ==========================================================================
-   RESPONSIVIDADE
+   RESPONSIVIDADE & MENU SANDUÍCHE
    ========================================================================== */
 @media (max-width: 992px) {
     .hero-container,
@@ -1509,15 +1525,16 @@ section {
 
     .nav-menu {
         position: fixed;
-        top: 129px;
+        top: 135px; /* 45px (top-bar) + 90px (header) */
         left: -100%;
         width: 100%;
-        height: calc(100dvh - 129px);
+        height: calc(100dvh - 135px);
         background-color: #ffffff;
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
+        justify-content: flex-start;
+        padding-top: 40px;
         transition: var(--transition);
         box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
         z-index: 9999;
@@ -1531,9 +1548,9 @@ section {
     .nav-list {
         flex-direction: column;
         align-items: center;
-        gap: 30px;
+        gap: 28px;
         width: 100%;
-        padding: 30px 0;
+        padding: 20px 0;
     }
 
     .nav-link {
@@ -1542,7 +1559,7 @@ section {
     }
 
     .menu-toggle {
-        display: block;
+        display: flex;
     }
 }
 
