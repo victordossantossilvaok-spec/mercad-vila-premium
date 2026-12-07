@@ -95,7 +95,7 @@ ul {
 }
 
 /* ==========================================================================
-   HEADER / NAVEGAÇÃO
+   HEADER / NAVEGAÇÃO COM MENU SANDUÍCHE ATIVO EM TODAS AS TELAS
    ========================================================================== */
 .header {
     position: fixed;
@@ -182,7 +182,7 @@ ul {
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 16px;
 }
 
 .cart-btn {
@@ -223,51 +223,26 @@ ul {
     box-shadow: 0 2px 6px rgba(220, 38, 38, 0.4);
 }
 
-/* Ícone do WhatsApp deslocado bem mais para a esquerda e dimensionado para celular sem cortar */
-.btn-whatsapp-header {
-    background-color: #25d366;
-    color: white;
-    padding: 12px 20px 12px 14px;
-    border-radius: 14px;
-    font-weight: 600;
-    font-size: 0.95rem;
-    display: flex;
-    align-items: center;
-    gap: 16px; /* Maior separação para o ícone não colar no texto */
-    transition: var(--transition);
-    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.25);
-    white-space: nowrap;
-}
-
-.btn-whatsapp-header i {
-    margin-left: -2px;
-    font-size: 1.1rem;
-}
-
-.btn-whatsapp-header:hover {
-    background-color: #1ebe5d;
-    transform: translateY(-2px);
-}
-
+/* Botão de Menu Sanduíche Exibido Permanentemente (Substituindo o botão de WhatsApp do topo) */
 .menu-toggle {
-    display: none;
+    display: flex;
     width: 50px;
     height: 50px;
-    background: var(--bg-light);
-    border: 1px solid var(--border-color);
+    background: var(--primary-main);
+    border: none;
     border-radius: 14px;
-    font-size: 1.4rem;
-    color: var(--primary-dark);
+    font-size: 1.3rem;
+    color: #ffffff;
     cursor: pointer;
     align-items: center;
     justify-content: center;
     transition: var(--transition);
+    box-shadow: 0 4px 14px rgba(4, 120, 87, 0.3);
 }
 
 .menu-toggle:hover {
-    background-color: var(--primary-main);
-    color: #ffffff;
-    border-color: var(--primary-main);
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
 }
 
 /* ==========================================================================
@@ -1477,8 +1452,43 @@ section {
 }
 
 /* ==========================================================================
-   RESPONSIVIDADE & MENU SANDUÍCHE
+   RESPONSIVIDADE & MENU SANDUÍCHE LATERAL GLOBAL
    ========================================================================== */
+.nav-menu {
+    position: fixed;
+    top: 105px;
+    left: -100%;
+    width: 100%;
+    height: calc(100dvh - 105px);
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 40px;
+    transition: var(--transition);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    z-index: 9999;
+    overflow-y: auto;
+}
+
+.nav-menu.active {
+    left: 0;
+}
+
+.nav-list {
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    width: 100%;
+    padding: 20px 0;
+}
+
+.nav-link {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
 @media (max-width: 992px) {
     .hero-container,
     .about-container,
@@ -1495,45 +1505,6 @@ section {
     .about-experience {
         right: 20px;
         bottom: 20px;
-    }
-
-    .nav-menu {
-        position: fixed;
-        top: 105px;
-        left: -100%;
-        width: 100%;
-        height: calc(100dvh - 105px);
-        background-color: #ffffff;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-start;
-        padding-top: 40px;
-        transition: var(--transition);
-        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-        z-index: 9999;
-        overflow-y: auto;
-    }
-
-    .nav-menu.active {
-        left: 0;
-    }
-
-    .nav-list {
-        flex-direction: column;
-        align-items: center;
-        gap: 28px;
-        width: 100%;
-        padding: 20px 0;
-    }
-
-    .nav-link {
-        font-size: 1.25rem;
-        font-weight: 600;
-    }
-
-    .menu-toggle {
-        display: flex;
     }
 }
 
@@ -1563,15 +1534,8 @@ section {
         white-space: nowrap;
     }
 
-    /* Ajuste específico para celular: garante que o botão do WhatsApp não corte nas bordas */
     .header-actions {
         gap: 10px;
-    }
-
-    .btn-whatsapp-header {
-        padding: 10px 14px 10px 10px;
-        font-size: 0.85rem;
-        gap: 8px;
     }
 
     .cart-btn {
